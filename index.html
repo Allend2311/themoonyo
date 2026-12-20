@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ikari</title>
+  <title>☾ ＩＫＡＲＩ ☽</title>
   <meta name="description" content="☾ ＩＫＡＲＩ ☽" />
+  <link rel="icon" type="image/gif" href="a_30c792a20fa81a9973ba6828bebe8e8a.gif" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -255,6 +256,10 @@
       margin-bottom: 6px;
       text-shadow: 0 2px 20px rgba(0,0,0,0.4);
       word-wrap: break-word;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
     .username {
       font-size: 14px;
@@ -499,7 +504,8 @@
 
     @media (max-width: 480px) {
       .card { padding: 32px 22px 26px; border-radius: 24px; }
-      .display-name { font-size: 26px; }
+      .display-name { font-size: 24px; }
+      .title-icon { width: 34px; height: 34px; }
       .avatar-wrap, .avatar { width: 112px; height: 112px; }
       .avatar-decoration { width: 140px; height: 140px; }
     }
@@ -708,7 +714,9 @@
         <span class="status-dot offline" id="statusDot" title="offline"></span>
       </div>
 
-      <h1 class="display-name" id="displayName">- ☾ＩＫＡＲＩ ☽</h1>
+      <h1 class="display-name" id="displayName">
+        <span id="displayNameText">- ☾ＩＫＡＲＩ ☽</span>
+      </h1>
       <p class="username">@<span id="username">themoonyou30</span></p>
 
       <div class="meta">
@@ -895,7 +903,7 @@
 
       // Names
       const displayName = user.global_name || user.username || 'Unknown';
-      document.getElementById('displayName').textContent = displayName;
+      document.getElementById('displayNameText').textContent = displayName;
       document.getElementById('username').textContent = user.username || '';
       document.title = displayName;
 
